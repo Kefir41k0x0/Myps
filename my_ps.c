@@ -45,4 +45,5 @@ void swap_procces(procces *a, procces *b) {
 
 void sort_arr(dyn_arr *array) {
 
-};
+}
+
