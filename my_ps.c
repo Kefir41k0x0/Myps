@@ -245,18 +245,11 @@ bool take_value(int subdir, dyn_arr *array) {
         new_value->cmd = NULL;
     }
 
-    if (new_value->Pid > 0 && new_value->S != '\0') {
-        errno = 0;
-        add_to_dyn_arr(array, new_value);
-        if (errno != -1) {
-            return true;
-        }
+    add_to_dyn_arr(array, new_value);
+    if (errno == -1) {
+        return false;
     }
-
-    free(new_value->Name);
-    free(new_value->cmd);
-    free(new_value);
-    return false;
+    return true;
 }
 
 int print_dyn_arr(dyn_arr *array, int argc, char *argv[]) {
