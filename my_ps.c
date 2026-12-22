@@ -58,6 +58,9 @@ int main(int argc, char *argv[]) {
         if (code == 2) {
             fprintf(stderr, "%d\n", 2);
         }
+        else if(code == 3) {
+            fprintf(stderr, "%d\n", 3);
+        }
     }
     for (int i = 0; i < array->size; i++) {
         free(array->arr[i]->Name);
@@ -254,6 +257,7 @@ bool take_value(int subdir, dyn_arr *array) {
 
 int print_dyn_arr(dyn_arr *array, int argc, char *argv[]) {
 
+    int total = 0;
     if (argc > 1) {
         if (argc != 3) {
             return 2;
@@ -265,13 +269,16 @@ int print_dyn_arr(dyn_arr *array, int argc, char *argv[]) {
                 procces *cur = array->arr[i];
                 if (strchr(argv[2], cur->S) != NULL) {
                     if (cur->cmd != NULL) {
+                        total++;
                         printf("%d      %d     %c %d    %s      %s\n", cur->Pid, cur->PPid, cur->S, cur->RSS, cur->Name, cur->cmd);
                     }
                     else {
+                        total++;
                         printf("%d      %d     %c %d    %s      [%s]\n", cur->Pid, cur->PPid, cur->S, cur->RSS, cur->Name, cur->Name);
                     }
                 }
             }
+            printf("Total: %d\n", total);
             return 0;
         }
 
@@ -282,13 +289,19 @@ int print_dyn_arr(dyn_arr *array, int argc, char *argv[]) {
                 procces *cur = array->arr[i];
                 if (cur->Pid == pid) {
                     if (cur->cmd != NULL) {
+                        total++;
                         printf("%d      %d     %c %d    %s      %s\n", cur->Pid, cur->PPid, cur->S, cur->RSS, cur->Name, cur->cmd);
                     }
                     else {
+                        total++;
                         printf("%d      %d     %c %d    %s      [%s]\n", cur->Pid, cur->PPid, cur->S, cur->RSS, cur->Name, cur->Name);
                     }
                 }
             }
+            if (total == 0) {
+                return 3;
+            }
+            printf("Total: %d\n", total);
             return 0;
         }
         else {
@@ -299,12 +312,15 @@ int print_dyn_arr(dyn_arr *array, int argc, char *argv[]) {
     for (size_t i = 0; i < array->size; i++) {
         procces *cur = array->arr[i];
         if (cur->cmd != NULL) {
+            total++;
             printf("%d      %d     %c %d    %s      %s\n", cur->Pid, cur->PPid, cur->S, cur->RSS, cur->Name, cur->cmd);
         }
         else {
+            total++;
             printf("%d      %d     %c %d    %s      [%s]\n", cur->Pid, cur->PPid, cur->S, cur->RSS, cur->Name, cur->Name);
         }
     }
+    printf("Total: %d\n", total);
 
     return 0;
 }
